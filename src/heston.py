@@ -64,8 +64,8 @@ def _qe_path(
     return x, v
 
 
-def simulate_path(days: int, rng: np.random.Generator) -> HestonPath:
-    """One Heston path over ``days`` trading days with one-second sampling."""
+def simulate_path(days: int, rng: np.random.Generator, rho: float = c.HESTON_RHO) -> HestonPath:
+    """One Heston path over ``days`` trading days with one-second sampling and correlation ``rho``."""
     if days < 1:
         raise ValueError("days must be a positive integer")
     n = c.SECONDS_PER_DAY * days
@@ -73,7 +73,7 @@ def simulate_path(days: int, rng: np.random.Generator) -> HestonPath:
     delta = horizon / n
     x, v = _qe_path(
         rng.standard_normal(n), rng.standard_normal(n), rng.random(n), delta,
-        c.HESTON_MU, c.HESTON_KAPPA, c.HESTON_THETA, c.HESTON_GAMMA, c.HESTON_RHO,
+        c.HESTON_MU, c.HESTON_KAPPA, c.HESTON_THETA, c.HESTON_GAMMA, rho,
         c.HESTON_X0, c.HESTON_V0,
     )
     left, right = v[:-1], v[1:]
@@ -82,8 +82,8 @@ def simulate_path(days: int, rng: np.random.Generator) -> HestonPath:
     i6 = 0.5 * delta * float(np.sum(left**3 + right**3))
     return HestonPath(
         x=x, delta=delta, horizon=horizon, i2=i2, i4=i4, i6=i6,
-        q_total=c.HESTON_GAMMA**2 * (1.0 + c.HESTON_RHO**2) * i4,
-        leverage=c.HESTON_GAMMA * c.HESTON_RHO * i2,
+        q_total=c.HESTON_GAMMA**2 * (1.0 + rho**2) * i4,
+        leverage=c.HESTON_GAMMA * rho * i2,
     )
 
 

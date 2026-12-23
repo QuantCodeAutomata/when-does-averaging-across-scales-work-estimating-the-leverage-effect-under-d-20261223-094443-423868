@@ -108,3 +108,11 @@ EMPIRICAL_SPACING_INDEPENDENT = 1  # scale spacing d when both autocorrelations 
 EMPIRICAL_SPACING_DEPENDENT = 3  # scale spacing d otherwise, Section 6
 EMPIRICAL_CACHE_SIZE = 64  # covariance models kept in memory per process, not specified in the paper
 TEST_EMPIRICAL_MONTH = 1  # month of SAMPLE_LAST_YEAR in the market-data test slice, not from the paper
+
+# Finite-sample checks of the empirical interval and jump test on simulated data
+CHECK_DIURNAL_SHAPES = (0.0, 6.0)  # U-shape parameter of the intraday variance (0 flat), not from the paper
+CHECK_NOISE_STDS = (5e-5, 3e-4)  # i.i.d. noise standard deviations, not from the paper
+CHECK_INTERVAL_DAYS = 5  # days per estimate, the W horizon of Section 6
+CHECK_INTERVAL_PATHS = 200  # simulated periods per setting, not from the paper
+CHECK_JUMP_DAYS = 2000  # simulated jump-free days per setting, not from the paper
+SAMPLE_TRADING_DAYS = 2516  # trading days of 2014-2023, Section 6
