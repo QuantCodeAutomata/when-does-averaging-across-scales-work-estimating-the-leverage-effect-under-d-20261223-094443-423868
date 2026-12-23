@@ -102,7 +102,8 @@ EARLY_CLOSE_DAYS = (
     20211126, 20221125, 20230703, 20231124,
 )  # NYSE 13:00 closes in the sample period
 EMPIRICAL_KAPPA_STEP = 0.05  # grid of noise autocorrelations in the covariance cache, not specified in the paper
-EMPIRICAL_MAX_SCALES = 40  # largest number of scales in the weight optimization, not specified in the paper
+EMPIRICAL_MAX_SCALES_PAPER = None  # no cap: every integer scale of the interval, Section 4.2
+EMPIRICAL_MAX_SCALES = 40  # executed cap on the scales of the weight optimization, not specified in the paper
 EMPIRICAL_SPACING_INDEPENDENT = 1  # scale spacing d when both autocorrelations are zero, Section 6
 EMPIRICAL_SPACING_DEPENDENT = 3  # scale spacing d otherwise, Section 6
 EMPIRICAL_CACHE_SIZE = 64  # covariance models kept in memory per process, not specified in the paper

@@ -32,13 +32,13 @@ def sample_years(ticker: str, first_year: int, last_year: int) -> range:
     return range(max(first_year, c.LATE_START_YEARS.get(ticker, first_year)), last_year + 1)
 
 
-def process_asset(job: tuple[str, int, int, np.ndarray]) -> tuple[dict, list[dict]]:
+def process_asset(job: tuple[str, int, int, np.ndarray, int | None]) -> tuple[dict, list[dict]]:
     """Summary statistics and per-period estimates of one asset."""
-    ticker, first_year, last_year, calendar = job
+    ticker, first_year, last_year, calendar, max_scales = job
     records: list[empirical.DayRecord] = []
     for year in sample_years(ticker, first_year, last_year):
         records.extend(empirical.prepare_days(dl.load_second_year(ticker, year)))
-    rows = empirical.estimate_asset(records, calendar)
+    rows = empirical.estimate_asset(records, calendar, max_scales=max_scales)
     flags = empirical.jump_flags(records)
     threshold = universal_threshold(len(records))
     sensitivity = np.array([record.jump_sensitivity for record in records])
@@ -157,6 +157,7 @@ def run(
     first_year: int = c.SAMPLE_FIRST_YEAR,
     last_year: int = c.SAMPLE_LAST_YEAR,
     results_dir: Path = RESULTS,
+    max_scales: int | None = c.EMPIRICAL_MAX_SCALES,
 ) -> None:
     """Estimate every asset and write Table 5, interval shares and figures."""
     started = time.time()
@@ -166,7 +167,7 @@ def run(
     calendar = np.unique(np.concatenate([
         dl.load_second_year("SPY", year)["day"] for year in range(first_year, last_year + 1)
     ]))
-    jobs = [(ticker, first_year, last_year, calendar) for ticker in tickers]
+    jobs = [(ticker, first_year, last_year, calendar, max_scales) for ticker in tickers]
     results = parallel_map(process_asset, jobs)
     summaries = [summary for summary, _ in results]
     estimates = pd.DataFrame([row for _, rows in results for row in rows])
@@ -195,6 +196,7 @@ def run(
             f"{theta:g}": int(table[f"jump_days_theta_{theta:g}"].sum()) for theta in c.JUMP_THETA_SENSITIVITY
         },
         "estimates": int(len(estimates)),
+        "max_scales": max_scales,
         "amzn_episodes": episode_flags(estimates),
         "intraday_source": "Massive REST one-second aggregates (split-adjusted), regular trading hours",
         "daily_source": {item["ticker"]: item.get("data_source") for item in details},
@@ -212,8 +214,10 @@ def main() -> None:
     parser.add_argument("--first-year", type=int, default=c.SAMPLE_FIRST_YEAR)
     parser.add_argument("--last-year", type=int, default=c.SAMPLE_LAST_YEAR)
     parser.add_argument("--results-dir", type=Path, default=RESULTS)
+    parser.add_argument("--full", action="store_true", help="use every scale of each interval (slower)")
     args = parser.parse_args()
-    run(tuple(args.tickers), args.first_year, args.last_year, args.results_dir)
+    max_scales = c.EMPIRICAL_MAX_SCALES_PAPER if args.full else c.EMPIRICAL_MAX_SCALES
+    run(tuple(args.tickers), args.first_year, args.last_year, args.results_dir, max_scales)
 
 
 if __name__ == "__main__":

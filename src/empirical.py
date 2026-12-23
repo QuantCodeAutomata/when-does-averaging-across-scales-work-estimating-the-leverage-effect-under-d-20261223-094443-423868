@@ -118,7 +118,11 @@ def noise_autocorrelations(sums: np.ndarray, counts: np.ndarray) -> tuple[np.nda
 
 
 def estimate_period(
-    records: list[DayRecord], step: int, correlations: np.ndarray, spacing: int
+    records: list[DayRecord],
+    step: int,
+    correlations: np.ndarray,
+    spacing: int,
+    max_scales: int | None = c.EMPIRICAL_MAX_SCALES,
 ) -> PeriodEstimate:
     """MSLE of the concatenated intraday returns of ``records`` (Section 6, steps 1-3).
 
@@ -148,7 +152,7 @@ def estimate_period(
         _MODEL_CACHE[key] = NoisyCovariance(n, delta, spacing, correlations)
     design = noisy_design(
         _MODEL_CACHE[key], functionals.clipped(), noise_variance, horizon,
-        max_scales=c.EMPIRICAL_MAX_SCALES,
+        max_scales=max_scales,
     )
     estimate = msle(
         y, delta, design.scales, design.windows, design.extensions, design.weights,
@@ -196,6 +200,7 @@ def estimate_asset(
     calendar: np.ndarray,
     steps: tuple[int, ...] = c.FREQUENCIES,
     horizons: tuple[str, ...] = ("M", "W"),
+    max_scales: int | None = c.EMPIRICAL_MAX_SCALES,
 ) -> list[dict]:
     """One row per (horizon, sampling interval, period) over the non-jump days."""
     days = np.array([record.day for record in records])
@@ -210,7 +215,7 @@ def estimate_asset(
                 continue
             for step in steps:
                 correlations, spacing = trailing_correlations(records, clean, members[-1], step)
-                result = estimate_period(used, step, correlations, spacing)
+                result = estimate_period(used, step, correlations, spacing, max_scales)
                 rows.append({
                     "horizon": horizon, "step": step, "period": int(label),
                     "month": int(days[members[-1]] // 100), "days": len(used),

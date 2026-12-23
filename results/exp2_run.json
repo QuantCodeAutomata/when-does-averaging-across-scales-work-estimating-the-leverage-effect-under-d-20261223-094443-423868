@@ -1,0 +1,13 @@
+{
+  "paths": 1000,
+  "days_completed": [
+    "1",
+    "5"
+  ],
+  "seed": 20261223,
+  "runtime_seconds_by_horizon": {
+    "1": 125.1,
+    "5": 985.2
+  },
+  "runtime_seconds": 1110.3
+}
