@@ -88,7 +88,17 @@ CONFIDENCE_Z = 1.96  # pointwise 95% normal interval
 OUTLIER_WINDOW = 50  # neighbours on each side of the outlier filter (Barndorff-Nielsen et al. 2009, rule Q4)
 OUTLIER_MAD_MULTIPLE = 10.0  # outlier threshold in mean absolute deviations, same rule
 JUMP_SAMPLING_SECONDS = 5  # return interval of the jump test, Section 6
-JUMP_PREAVERAGING_THETA = 0.5  # pre-averaging window theta*sqrt(n), not specified in the paper
+JUMP_PREAVERAGING_THETA = 1.0  # pre-averaging window theta*sqrt(n), not specified in the paper
 JUMP_POWER = 4  # power of the Ait-Sahalia-Jacod-Li (2012) test
 JUMP_SCALE_RATIO = 2  # ratio of the two pre-averaging windows
 AMZN_EPISODES = ("2018-02", "2020-03")  # months highlighted in Section 6
+JUMP_TRUNCATION = 4.0  # truncation level of the local variance in standard deviations, not specified in the paper
+JUMP_VARIANCE_BLOCKS = 13  # intraday blocks of the jump-test variance, not specified in the paper
+HALF_DAY_SECONDS = 12600  # seconds in an early-close session (9:30-13:00)
+EARLY_CLOSE_DAYS = (
+    20140703, 20141128, 20141224, 20151127, 20151224, 20161125, 20170703, 20171124,
+    20180703, 20181123, 20181224, 20190703, 20191129, 20191224, 20201127, 20201224,
+    20211126, 20221125, 20230703, 20231124,
+)  # NYSE 13:00 closes in the sample period
+EMPIRICAL_KAPPA_STEP = 0.05  # grid of noise autocorrelations in the covariance cache, not specified in the paper
+EMPIRICAL_MAX_SCALES = 40  # largest number of scales in the weight optimization, not specified in the paper
