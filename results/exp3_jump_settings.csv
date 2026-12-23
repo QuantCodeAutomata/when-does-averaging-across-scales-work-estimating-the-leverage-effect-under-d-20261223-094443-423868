@@ -1,0 +1,7 @@
+setting,jump_asset_days,jump_percent,paper_jump_asset_days,correlation_with_paper_by_asset,mean_absolute_difference_by_asset
+main,1603,2.18196,909,0.821772,23.1333
+theta=0.5,4141,5.63662,909,0.732306,107.733
+theta=2,614,0.835761,909,0.672771,13.7667
+blocks=39,194,0.264068,909,0.799608,23.8333
+truncation=8,201,0.273596,909,0.649729,23.6
+ratio=3,1159,1.5776,909,0.791709,12

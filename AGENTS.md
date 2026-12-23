@@ -28,7 +28,7 @@ python -m pytest -m "not market_data"
 python -m pytest
 python -m exp.exp1
 python -m exp.exp2                 # --full: the paper's number of paths
-python -m exp.exp3                 # --full: no cap on the number of scales
+python -m exp.exp3
 python -m exp.exp3_checks
 python -m exp.exp3_jump_settings
 ```

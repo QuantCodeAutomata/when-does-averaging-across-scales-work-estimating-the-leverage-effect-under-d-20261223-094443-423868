@@ -45,11 +45,10 @@ Options:
 - `exp.exp1 --paths N` and `exp.exp2 --paths N --days 1 5` run smaller designs.
 - `exp.exp2 --full` uses the paper's number of paths (the default already does).
 - `exp.exp3 --tickers SPY AAPL --first-year 2023 --last-year 2023` runs a slice.
-- `exp.exp3 --full` removes the cap of 40 scales in the weight optimization.
 
 `exp.exp3` downloads one-second bars of 30 assets over 2014-2023 (about 15
 minutes and 1.6 GB in the system temporary directory, outside the repository)
-and then takes about 55 minutes on 4 CPUs.
+and then takes about 13 minutes on 4 CPUs.
 
 ## Layout
 

@@ -50,16 +50,18 @@ noise-free prices and six noise specifications with standard deviation 0.001. Fi
 | MA(2), theta1=0.7 | MSLE | 0.019 / 0.021 | 0.987 / 0.984 | -0.627 / -0.616 | 0.018 / -0.013 | 0.672 / 0.689 | R R R R R |
 | MA(2), theta1=-0.7 | SALE | 0.013 / -0.012 | 0.987 / 0.975 | -0.657 / -0.676 | 0.009 / -0.001 | 0.698 / 0.642 | R R R R R |
 | MA(2), theta1=-0.7 | MSLE | 0.030 / 0.019 | 0.979 / 0.977 | -0.627 / -0.619 | 0.039 / 0.020 | 0.674 / 0.651 | R R R R R |
-| AR(1) | SALE | 0.010 / 0.007 | 0.993 / 1.038 | -0.656 / -0.693 | 0.007 / -0.019 | 0.679 / 0.697 | R P R R R |
+| AR(1) | SALE | 0.010 / 0.007 | 0.993 / 1.038 | -0.656 / -0.693 | 0.007 / -0.019 | 0.679 / 0.697 | R N R R R |
 | AR(1) | MSLE | 0.035 / -0.013 | 1.042 / 1.042 | -0.660 / -0.704 | 0.024 / 0.013 | 0.733 / 0.669 | R R R R R |
 
 Findings. The standardized errors are close to N(0,1) in all settings. Under independent and MA(2)
 noise the standard deviations lie between 0.976 and 1.027, and replacing the true inputs by
 estimates changes each of them by less than 0.03, as the paper states (**R**). Of the 150 statistics,
-148 are reproduced and 2 partially: the lower quartile of the feasible MSLE under normal noise, and
-the feasible standard deviation of SALE under AR(1) noise, which is 0.993 here and 1.038 (slightly
-above one) in the paper. The statement that the feasible standard deviations under AR(1) noise are
-slightly above one therefore holds for MSLE (1.042, **R**) but not for SALE (**N**).
+148 are reproduced, one partially (the lower quartile of the feasible MSLE under normal noise) and one
+not: the feasible standard deviation of SALE under AR(1) noise is 0.993 here, while the paper reports
+1.038, slightly above one. That statement holds for MSLE (1.042, **R**) but not for SALE (**N**). The
+change from infeasible to feasible standardization for this estimator (+0.008) is close to the paper's
+(+0.012); the difference lies in the infeasible value (0.985 against 1.026), whose cause was not
+identified.
 
 ## Monte Carlo Experiment 2: Finite-sample MSE comparison of MSLE versus all-observation LE and pre-averaging PALE
 
@@ -120,7 +122,7 @@ trade aggregates from the Massive REST API (the paper uses NYSE TAQ); daily clos
 annualized volatility come from the QuantX Dataloader. 2,516 trading days from 2014-01-02 to
 2023-12-29, 30 assets, 73,466 asset-days (as in the paper), 36,442 estimates. Files:
 `results/exp3_table5.csv`, `results/exp3_intervals.csv`, `results/exp3_run.json`,
-`results/exp3_checks.csv`, `results/exp3_figure4.png`, `results/exp3_amzn_monthly.png`,
+`results/exp3_checks.csv`, `results/exp3_jump_settings.csv`, `results/exp3_figure4.png`, `results/exp3_amzn_monthly.png`,
 `results/exp3_amzn_five_day.png`.
 
 Columns are this replication / paper; M and W are percentages of negative estimates; verdicts follow
@@ -185,10 +187,24 @@ Sign shares and pointwise 95% intervals pooled over assets and periods (percent)
 | GME has more positive than negative monthly 1-second estimates | 45.8% of GME estimates are negative (paper 43.3%) | R |
 | AMZN February 2018 and March 2020 monthly 1-second estimates are negative with intervals below zero | both negative, both intervals below zero | R |
 
-Jump screening. The count depends strongly on the pre-averaging constant of the test, which the paper
-does not specify: theta = 0.5, 1 (main run) and 2 give 4,141, 1,603 and 614 asset-days. Per asset the
-correlation with the paper's counts is 0.82.
+Jump screening. The paper does not specify the pre-averaging constant, the local variance or the window
+ratio of the jump test. The table changes one of them at a time (`results/exp3_jump_settings.csv`); the
+estimates above use the first row (theta = 1, 13 variance blocks, truncation at 4 standard deviations,
+window ratio 2).
 
+| Setting | Jump asset-days | Percent | Correlation with the paper's counts by asset | Mean abs. difference by asset |
+|---|---|---|---|---|
+| main | 1,603 | 2.18 | 0.82 | 23.1 |
+| theta = 0.5 | 4,141 | 5.64 | 0.73 | 107.7 |
+| theta = 2 | 614 | 0.84 | 0.67 | 13.8 |
+| 39 variance blocks | 194 | 0.26 | 0.80 | 23.8 |
+| truncation 8 | 201 | 0.27 | 0.65 | 23.6 |
+| window ratio 3 | 1,159 | 1.58 | 0.79 | 12.0 |
+| paper | 909 | 1.2 | | |
+
+The paper's total lies inside the range of 194 to 4,141 spanned by these settings, and none of them
+reproduces both the total and the per-asset counts. Which setting separates this screening from the
+paper's was therefore not identified.
 
 Intervals. On simulated data without leverage (`results/exp3_checks.csv`), the 95% interval of the
 empirical pipeline covers the truth in 92.5%-94.5% of periods when intraday variance is flat. Under a
@@ -236,9 +252,6 @@ Empirical study
 - Noise autocorrelations are ReMeDI estimates pooled over the trailing 252 clean trading days; an
   autocorrelation within 1.96 day-to-day standard errors of zero is set to zero, the rest are rounded
   to a grid of 0.05 and shrunk until the spectral density is non-negative.
-- The weight optimization uses at most 40 evenly spaced scales of each interval (the paper uses every
-  integer scale). On SPY, GME, KO and NVDA in 2023, caps of 40, 80 and none give the same
-  estimates. `python -m exp.exp3 --full` removes the cap.
 - Overnight returns are not used; a period concatenates the intraday returns of its days.
 - Five-day periods are consecutive blocks of the trading calendar starting with the first day of the
   sample, counted before jump days are removed.

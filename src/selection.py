@@ -197,14 +197,10 @@ class NoisyCovariance:
         return best
 
 
-def candidate_grid(indices: np.ndarray, endpoint: int, max_scales: int | None) -> np.ndarray:
-    """P(R): admissible p in [ceil(R/9), R], evenly thinned to ``max_scales``."""
+def candidate_grid(indices: np.ndarray, endpoint: int) -> np.ndarray:
+    """P(R): admissible p in [ceil(R/9), R]."""
     lower = -(-endpoint // c.LOWER_FRACTION_DIVISOR)
-    selected = indices[(indices >= lower) & (indices <= endpoint)]
-    if max_scales is not None and len(selected) > max_scales:
-        positions = np.unique(np.round(np.linspace(0, len(selected) - 1, max_scales)).astype(int))
-        selected = selected[positions]
-    return selected
+    return indices[(indices >= lower) & (indices <= endpoint)]
 
 
 def noisy_design(
@@ -212,7 +208,6 @@ def noisy_design(
     functionals: Functionals,
     noise_variance: float,
     horizon: float,
-    max_scales: int | None = None,
 ) -> Design:
     """p_*, the endpoints R_S and R_B, and the simplex weights of Eq. (4.3)."""
     p_star = model.best_index(functionals, noise_variance, horizon)
@@ -222,7 +217,7 @@ def noisy_design(
     }
     best = None
     for endpoint in sorted(endpoints):
-        index = candidate_grid(model.indices, endpoint, max_scales)
+        index = candidate_grid(model.indices, endpoint)
         if len(index) == 0:
             continue
         gamma = model.covariance(index, functionals, noise_variance, horizon)
