@@ -113,8 +113,9 @@ theta1 = -0.7 at D = 22 and 1e-4: 0.68 against 0.55). Averaged over settings the
 falls with the horizon (1.57, 1.39, 1.35 and 1.25 for D = 1, 5, 10 and 22; paper 1.61, 1.39, 1.34
 and 1.22), and in 19 of 24 noise-horizon cells it rises monotonically with the noise level (**R** for
 the general tendencies the paper describes).
-The MA(2) autocorrelations give a long-run variance Phi_1 of the standardized noise of 2.78 for
-theta1 = 0.7 and 0.37 for theta1 = -0.7, as in the paper, and the selected PALE blocks are shorter for
+The MA(2) long-run variance of the standardized noise,
+Phi_1 = (1+theta1+theta2)^2 / (1+theta1^2+theta2^2) with theta2 = 0.5, is 2.78 for theta1 = 0.7 and
+0.37 for theta1 = -0.7, as in the paper, and the selected PALE blocks are shorter for
 theta1 = -0.7 in all 12 horizon and noise-level cells (for example 44 against 138 observations at
 D = 1 and varsigma = 1e-3; `results/exp2_tuning.csv`) (**R**).
 
