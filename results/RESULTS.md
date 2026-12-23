@@ -213,7 +213,7 @@ paper's was therefore not identified.
 
 Intervals. On simulated data without leverage (`results/exp3_checks.csv`), the 95% interval of the
 empirical pipeline covers the truth in 92.5%-94.5% of periods when intraday variance is flat. Under a
-U-shaped intraday variance pattern the coverage is 93.5%-96.5% at one-second sampling and
+U-shaped intraday variance pattern the coverage is 94.0%-96.5% at one-second sampling and
 86.5%-88.0% at five seconds. The diurnal pattern therefore narrows the five-second intervals but
 does not explain the five-day one-second difference, whose cause was not identified. The same check
 flags none of the simulated jump-free days.
