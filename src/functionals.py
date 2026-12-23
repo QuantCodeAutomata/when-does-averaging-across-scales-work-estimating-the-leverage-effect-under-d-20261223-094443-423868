@@ -153,7 +153,10 @@ def _noisy_q(means: np.ndarray, u: np.ndarray, a: float, block: int, delta: floa
     positive = np.maximum(spot, 0.0)
     total = positive + a
     # adjacent pre-averaged returns: price correlation 1/4, noise covariance -a/2
-    correlation = (positive / 4.0 - a / 2.0) / total
+    # total is zero for a flat stretch of prices without noise
+    correlation = np.divide(
+        positive / 4.0 - a / 2.0, total, out=np.zeros_like(total), where=total > 0
+    )
     spread = 2.0 * (1.0 + 2.0 * correlation**2)
     # unbiased for the variance of spot: E[total^2] exceeds the squared mean by spread/number
     error = spread * total**2 / (number + spread)

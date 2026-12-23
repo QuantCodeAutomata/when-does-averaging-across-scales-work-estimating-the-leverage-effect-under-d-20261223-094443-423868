@@ -91,3 +91,10 @@ def test_preaveraged_vol_of_vol_estimator_is_centred_on_the_target():
         estimates.append(noisy_functional_terms(noisy, delta, 1e-6, np.array([1.0])).q_total)
         targets.append(vol_of_variance**2 * variance.sum() * delta)
     assert np.mean(estimates) / np.mean(targets) == pytest.approx(1.0, abs=0.3)
+
+
+def test_noisy_functionals_are_finite_for_flat_prices_without_noise() -> None:
+    prices = np.zeros(23_401)
+    prices[10_000:] = 0.001
+    result = noisy_functional_terms(prices, 1.0 / (252 * 23_400), 0.0, np.array([1.0]))
+    assert np.isfinite([result.i2, result.i4, result.i6, result.q_total]).all()
