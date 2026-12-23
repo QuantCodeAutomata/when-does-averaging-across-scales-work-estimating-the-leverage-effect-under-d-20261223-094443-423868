@@ -89,6 +89,7 @@ OUTLIER_WINDOW = 50  # neighbours on each side of the outlier filter (Barndorff-
 OUTLIER_MAD_MULTIPLE = 10.0  # outlier threshold in mean absolute deviations, same rule
 JUMP_SAMPLING_SECONDS = 5  # return interval of the jump test, Section 6
 JUMP_PREAVERAGING_THETA = 1.0  # pre-averaging window theta*sqrt(n), not specified in the paper
+JUMP_THETA_SENSITIVITY = (0.5, 2.0)  # alternative pre-averaging constants reported alongside, not from the paper
 JUMP_POWER = 4  # power of the Ait-Sahalia-Jacod-Li (2012) test
 JUMP_SCALE_RATIO = 2  # ratio of the two pre-averaging windows
 AMZN_EPISODES = ("2018-02", "2020-03")  # months highlighted in Section 6
@@ -102,3 +103,7 @@ EARLY_CLOSE_DAYS = (
 )  # NYSE 13:00 closes in the sample period
 EMPIRICAL_KAPPA_STEP = 0.05  # grid of noise autocorrelations in the covariance cache, not specified in the paper
 EMPIRICAL_MAX_SCALES = 40  # largest number of scales in the weight optimization, not specified in the paper
+EMPIRICAL_SPACING_INDEPENDENT = 1  # scale spacing d when both autocorrelations are zero, Section 6
+EMPIRICAL_SPACING_DEPENDENT = 3  # scale spacing d otherwise, Section 6
+EMPIRICAL_CACHE_SIZE = 64  # covariance models kept in memory per process, not specified in the paper
+TEST_EMPIRICAL_MONTH = 1  # month of SAMPLE_LAST_YEAR in the market-data test slice, not from the paper
