@@ -103,9 +103,9 @@ def _window_constants(window: int) -> tuple[float, float]:
     return float(g @ g), float(dg @ dg)
 
 
-def _truncated_mean(squares: np.ndarray) -> float:
+def _truncated_mean(squares: np.ndarray, truncation: float) -> float:
     """Mean of squared Gaussian-like values after removing those above the truncation level."""
-    level = c.JUMP_TRUNCATION**2 * np.median(squares) / CHI2_MEDIAN
+    level = truncation**2 * np.median(squares) / CHI2_MEDIAN
     kept = squares[squares <= level]
     return float(kept.mean()) if len(kept) else 0.0
 
@@ -115,6 +115,7 @@ def jump_statistic(
     theta: float = c.JUMP_PREAVERAGING_THETA,
     ratio: int = c.JUMP_SCALE_RATIO,
     blocks: int = c.JUMP_VARIANCE_BLOCKS,
+    truncation: float = c.JUMP_TRUNCATION,
 ) -> float:
     """Studentized Ait-Sahalia-Jacod-Li (2012) statistic of one day.
 
@@ -143,7 +144,9 @@ def jump_statistic(
     preaveraged = np.correlate(returns, _weight_vectors(short)[0], mode="valid")
     edges = np.linspace(0, len(terms[0]), blocks + 1).astype(int)
     sizes = np.diff(edges)
-    total = np.array([_truncated_mean(preaveraged[a:b] ** 2) for a, b in zip(edges[:-1], edges[1:])])
+    total = np.array([
+        _truncated_mean(preaveraged[a:b] ** 2, truncation) for a, b in zip(edges[:-1], edges[1:])
+    ])
     local = np.maximum(total - constants[0][1] * noise, 0.0) / constants[0][0]
     if not np.any(local > 0):
         return 0.0

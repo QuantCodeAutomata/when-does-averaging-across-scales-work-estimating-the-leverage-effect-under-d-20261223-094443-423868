@@ -95,6 +95,9 @@ JUMP_SCALE_RATIO = 2  # ratio of the two pre-averaging windows
 AMZN_EPISODES = ("2018-02", "2020-03")  # months highlighted in Section 6
 JUMP_TRUNCATION = 4.0  # truncation level of the local variance in standard deviations, not specified in the paper
 JUMP_VARIANCE_BLOCKS = 13  # intraday blocks of the jump-test variance, not specified in the paper
+JUMP_BLOCKS_SENSITIVITY = 39  # alternative number of variance blocks, not from the paper
+JUMP_TRUNCATION_SENSITIVITY = 8.0  # alternative truncation level, not from the paper
+JUMP_RATIO_SENSITIVITY = 3  # alternative ratio of pre-averaging windows, not from the paper
 HALF_DAY_SECONDS = 12600  # seconds in an early-close session (9:30-13:00)
 EARLY_CLOSE_DAYS = (
     20140703, 20141128, 20141224, 20151127, 20151224, 20161125, 20170703, 20171124,
