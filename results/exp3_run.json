@@ -1,0 +1,64 @@
+{
+  "sample": [
+    "2014-01-01",
+    "2023-12-31"
+  ],
+  "realized_days": [
+    20140102,
+    20231229
+  ],
+  "trading_days": 2516,
+  "assets": 30,
+  "asset_days": 73466,
+  "jump_asset_days": 1603,
+  "jump_percent": 2.182,
+  "jump_asset_days_by_theta": {
+    "0.5": 4141,
+    "2": 614
+  },
+  "estimates": 36442,
+  "amzn_episodes": {
+    "2018-02": {
+      "negative": true,
+      "interval_below_zero": true
+    },
+    "2020-03": {
+      "negative": true,
+      "interval_below_zero": true
+    }
+  },
+  "intraday_source": "Massive REST one-second aggregates (split-adjusted), regular trading hours",
+  "daily_source": {
+    "SPY": "massive",
+    "QQQ": "yahoo",
+    "DIA": "massive",
+    "IWM": "massive",
+    "XLC": "massive",
+    "XLY": "massive",
+    "XLP": "massive",
+    "XLE": "massive",
+    "XLF": "massive",
+    "XLV": "massive",
+    "XLI": "massive",
+    "XLB": "massive",
+    "XLRE": "yahoo",
+    "XLK": "massive",
+    "XLU": "massive",
+    "AAPL": "massive",
+    "AMC": "massive",
+    "AMZN": "massive",
+    "CLX": "massive",
+    "CPB": "massive",
+    "GME": "massive",
+    "KO": "massive",
+    "MRK": "massive",
+    "MSFT": "massive",
+    "NVDA": "massive",
+    "PEP": "massive",
+    "PFE": "massive",
+    "PG": "massive",
+    "TAP": "massive",
+    "TSLA": "massive"
+  },
+  "runtime_seconds": 3173.5
+}

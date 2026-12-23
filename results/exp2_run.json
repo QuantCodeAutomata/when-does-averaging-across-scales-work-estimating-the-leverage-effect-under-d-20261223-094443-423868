@@ -2,12 +2,14 @@
   "paths": 1000,
   "days_completed": [
     "1",
-    "5"
+    "5",
+    "10"
   ],
   "seed": 20261223,
   "runtime_seconds_by_horizon": {
     "1": 125.1,
-    "5": 985.2
+    "5": 985.2,
+    "10": 2273.4
   },
-  "runtime_seconds": 1110.3
+  "runtime_seconds": 3383.8
 }

@@ -1,0 +1,5 @@
+horizon,step,percent_negative,percent_includes_zero,percent_below_zero,percent_above_zero,estimates,median_scale_index,percent_spacing_3
+M,1,73.8014,36.387,51.7979,11.8151,3504,3,83.9612
+M,5,73.4589,50.4281,42.0662,7.50571,3504,3,56.5925
+W,1,65.7403,41.0817,42.7193,16.199,14717,3,83.903
+W,5,65.7675,52.5651,35.1566,12.2783,14717,3,56.6488
