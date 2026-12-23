@@ -76,3 +76,18 @@ def test_functionals_add_and_clip():
     total = Functionals(1.0, 2.0, 3.0, -1.0) + Functionals(1.0, 1.0, 1.0, 0.5)
     assert (total.i2, total.i4, total.i6, total.q_total) == (2.0, 3.0, 4.0, -0.5)
     assert total.clipped().q_total == 0.0
+
+
+def test_preaveraged_vol_of_vol_estimator_is_centred_on_the_target():
+    # spot variance 0.4 + 0.25 B_t over T = 1, so that Q_T = 0.25**2 * int V_t dt; the long
+    # horizon makes the variance increments large relative to their estimation error
+    n, delta, vol_of_variance = 23400, 1.0 / 23400, 0.25
+    estimates, targets = [], []
+    for seed in range(500):
+        rng = np.random.default_rng(seed)
+        variance = np.abs(0.4 + vol_of_variance * np.sqrt(delta) * np.cumsum(rng.standard_normal(n)))
+        price = np.concatenate([[0.0], np.cumsum(np.sqrt(variance * delta) * rng.standard_normal(n))])
+        noisy = price + 1e-3 * rng.standard_normal(n + 1)
+        estimates.append(noisy_functional_terms(noisy, delta, 1e-6, np.array([1.0])).q_total)
+        targets.append(vol_of_variance**2 * variance.sum() * delta)
+    assert np.mean(estimates) / np.mean(targets) == pytest.approx(1.0, abs=0.3)

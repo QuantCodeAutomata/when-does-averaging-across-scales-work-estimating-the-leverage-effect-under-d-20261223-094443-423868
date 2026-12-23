@@ -73,35 +73,43 @@ noise autocorrelations. Files: `results/exp2_table3.csv`, `results/exp2_table4.c
 | 1 | -2.81e-05 / -2.78e-05 | 3.65e-06 / 3.56e-06 | 2.62e-05 / 2.58e-05 | 3.1e-05 / 3.07e-05 | 1.40 / 1.41 | R R R R R |
 | 5 | -0.000144 / -0.000148 | 3.79e-05 / 3.84e-05 | 4.86e-05 / 4.74e-05 | 5.53e-05 / 5.62e-05 | 1.29 / 1.41 | R R R R R |
 | 10 | -0.000302 / -0.00031 | 0.000106 / 0.000111 | 7.1e-05 / 6.8e-05 | 8.2e-05 / 7.64e-05 | 1.33 / 1.26 | R R R R R |
+| 22 | -0.000733 / -0.000737 | 0.000339 / 0.000348 | 0.000113 / 0.00012 | 0.000133 / 0.000135 | 1.39 / 1.27 | R R R R R |
 
 **Table 4**: relative efficiency PALE MSE / MSLE MSE (this replication / paper, verdict)
 
-| Noise | varsigma | D=1 | D=5 | D=10 |
-|---|---|---|---|---|
-| normal | 1e-4 | 1.49 / 1.44 R | 1.33 / 1.40 R | 1.21 / 1.30 R |
-| normal | 10^-3.5 | 1.55 / 1.62 R | 1.47 / 1.54 R | 1.65 / 1.47 P |
-| normal | 1e-3 | 1.90 / 1.95 R | 1.52 / 1.57 R | 1.54 / 1.52 R |
-| uniform | 1e-4 | 1.59 / 1.41 P | 1.27 / 1.42 P | 1.20 / 1.28 R |
-| uniform | 10^-3.5 | 1.65 / 1.62 R | 1.52 / 1.56 R | 1.53 / 1.52 R |
-| uniform | 1e-3 | 1.85 / 1.93 R | 1.57 / 1.47 R | 1.64 / 1.40 P |
-| skew-normal | 1e-4 | 1.51 / 1.41 R | 1.37 / 1.36 R | 1.26 / 1.27 R |
-| skew-normal | 10^-3.5 | 1.59 / 1.51 R | 1.49 / 1.50 R | 1.53 / 1.47 R |
-| skew-normal | 1e-3 | 1.79 / 1.95 R | 1.54 / 1.55 R | 1.45 / 1.37 R |
-| MA(2), theta1=0.7 | 1e-4 | 1.18 / 1.26 R | 1.14 / 1.17 R | 1.05 / 1.18 P |
-| MA(2), theta1=0.7 | 10^-3.5 | 1.59 / 1.55 R | 1.54 / 1.48 R | 1.42 / 1.42 R |
-| MA(2), theta1=0.7 | 1e-3 | 1.99 / 2.05 R | 1.77 / 1.73 R | 1.65 / 1.66 R |
-| MA(2), theta1=-0.7 | 1e-4 | 0.86 / 0.82 R | 0.85 / 0.75 P | 0.74 / 0.68 R |
-| MA(2), theta1=-0.7 | 10^-3.5 | 1.20 / 1.29 R | 1.04 / 1.03 R | 1.14 / 1.05 R |
-| MA(2), theta1=-0.7 | 1e-3 | 1.43 / 1.64 P | 1.19 / 1.16 R | 1.12 / 1.12 R |
-| AR(1) | 1e-4 | 1.47 / 1.46 R | 1.24 / 1.25 R | 1.13 / 1.24 R |
-| AR(1) | 10^-3.5 | 1.56 / 1.67 R | 1.50 / 1.45 R | 1.45 / 1.56 R |
-| AR(1) | 1e-3 | 2.11 / 2.48 P | 1.60 / 1.61 R | 1.54 / 1.67 R |
+| Noise | varsigma | D=1 | D=5 | D=10 | D=22 |
+|---|---|---|---|---|---|
+| normal | 1e-4 | 1.49 / 1.44 R | 1.33 / 1.40 R | 1.21 / 1.30 R | 1.24 / 1.42 P |
+| normal | 10^-3.5 | 1.55 / 1.62 R | 1.47 / 1.54 R | 1.65 / 1.47 P | 1.40 / 1.27 P |
+| normal | 1e-3 | 1.90 / 1.95 R | 1.52 / 1.57 R | 1.54 / 1.52 R | 1.43 / 1.42 R |
+| uniform | 1e-4 | 1.59 / 1.41 P | 1.27 / 1.42 P | 1.20 / 1.28 R | 1.26 / 1.24 R |
+| uniform | 10^-3.5 | 1.65 / 1.62 R | 1.52 / 1.56 R | 1.53 / 1.52 R | 1.48 / 1.32 P |
+| uniform | 1e-3 | 1.85 / 1.93 R | 1.57 / 1.47 R | 1.64 / 1.40 P | 1.49 / 1.30 P |
+| skew-normal | 1e-4 | 1.51 / 1.41 R | 1.37 / 1.36 R | 1.26 / 1.27 R | 1.23 / 1.29 R |
+| skew-normal | 10^-3.5 | 1.59 / 1.51 R | 1.49 / 1.50 R | 1.53 / 1.47 R | 1.48 / 1.28 P |
+| skew-normal | 1e-3 | 1.79 / 1.95 R | 1.54 / 1.55 R | 1.45 / 1.37 R | 1.53 / 1.28 P |
+| MA(2), theta1=0.7 | 1e-4 | 1.18 / 1.26 R | 1.14 / 1.17 R | 1.05 / 1.18 P | 0.94 / 0.94 R |
+| MA(2), theta1=0.7 | 10^-3.5 | 1.59 / 1.55 R | 1.54 / 1.48 R | 1.42 / 1.42 R | 1.41 / 1.34 R |
+| MA(2), theta1=0.7 | 1e-3 | 1.99 / 2.05 R | 1.77 / 1.73 R | 1.65 / 1.66 R | 1.26 / 1.48 P |
+| MA(2), theta1=-0.7 | 1e-4 | 0.86 / 0.82 R | 0.85 / 0.75 P | 0.74 / 0.68 R | 0.68 / 0.55 P |
+| MA(2), theta1=-0.7 | 10^-3.5 | 1.20 / 1.29 R | 1.04 / 1.03 R | 1.14 / 1.05 R | 0.89 / 0.84 R |
+| MA(2), theta1=-0.7 | 1e-3 | 1.43 / 1.64 P | 1.19 / 1.16 R | 1.12 / 1.12 R | 1.12 / 1.05 R |
+| AR(1) | 1e-4 | 1.47 / 1.46 R | 1.24 / 1.25 R | 1.13 / 1.24 R | 0.87 / 1.00 P |
+| AR(1) | 10^-3.5 | 1.56 / 1.67 R | 1.50 / 1.45 R | 1.45 / 1.56 R | 1.47 / 1.42 R |
+| AR(1) | 1e-3 | 2.11 / 2.48 P | 1.60 / 1.61 R | 1.54 / 1.67 R | 1.33 / 1.49 P |
 
-Findings (D = 1, 5, 10). MSLE has a lower MSE than all-observation LE at every horizon. Against PALE
-it has the lower MSE in 51 of 54 settings, the same count as Table 4 for these horizons; the three
-exceptions are the MA(2) noise with theta1 = -0.7 at 1e-4. The relative efficiency is on the same
-side of one as in the paper in all 54 settings, with a median absolute relative difference of 4.3%
-(maximum 17.1%); 46 settings are reproduced and 8 partially.
+Findings. MSLE has a lower MSE than all-observation LE at all four horizons; the relative
+efficiencies are 1.29-1.40, inside the paper's range of 1.26-1.41 (**R**). Against PALE MSLE has the
+lower sample MSE in 65 of 72 settings; the paper reports 66 (**N** for the exact count). Five of the
+exceptions are the MA(2) noise with theta1 = -0.7, as in the paper, and one is MA(2) with
+theta1 = 0.7 at D = 22 and 1e-4 (relative efficiency 0.94 in both). The seventh is AR(1) noise at
+D = 22 and 1e-4, with a relative efficiency of 0.87 (Monte Carlo standard error 0.09) against 1.00
+in the paper. Of the 72 relative efficiencies 54 are reproduced, 18 partially and none differs
+materially; the median absolute relative difference is 5.1% (maximum 23.7%, MA(2) with
+theta1 = -0.7 at D = 22 and 1e-4: 0.68 against 0.55). Averaged over settings the relative efficiency
+falls with the horizon (1.57, 1.39, 1.35 and 1.25 for D = 1, 5, 10 and 22; paper 1.61, 1.39, 1.34
+and 1.22), and in 19 of 24 noise-horizon cells it rises monotonically with the noise level (**R** for
+the general tendencies the paper describes).
 
 ## Empirical study: MSLE estimation of the leverage effect for 15 U.S. ETFs and 15 individual stocks, 2014-2023
 
@@ -236,5 +244,4 @@ Empirical study
 
 ## Not reproduced
 
-- The D = 22 row of Table 3 and column of Table 4 (`python -m exp.exp2 --days 22`).
 - The Supplementary Material results (Q-Q plots and further tables of the supplement).

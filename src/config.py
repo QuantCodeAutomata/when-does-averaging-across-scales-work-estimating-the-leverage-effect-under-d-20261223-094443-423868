@@ -48,6 +48,7 @@ REMEDI_GAP = 20  # separation k_n of the ReMeDI autocovariance estimator, not sp
 Q_BLOCK_EXPONENT = 0.8  # noise-free Q estimator: block of floor(n**a) returns, not specified in the paper
 Q_WINDOW_EXPONENT = 0.7  # noise-free Q estimator: spot window of floor(n**a) returns, not specified in the paper
 Q_NOISY_BLOCK_EXPONENT = 0.9  # noisy Q estimator: block of floor(n**a) returns, not specified in the paper
+Q_NOISY_WINDOW_EXPONENT = 0.8  # noisy Q: spot window of floor(n**a) observations, shorter than the block for consistency, not specified in the paper
 
 # --- Experiment 2: finite-sample performance, Sections 4.2 and 5.3 ---------
 PERF_PATHS_PAPER = 1000  # Monte Carlo paths per setting, Section 5.3

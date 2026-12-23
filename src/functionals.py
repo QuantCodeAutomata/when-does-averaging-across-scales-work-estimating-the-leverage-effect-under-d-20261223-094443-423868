@@ -137,21 +137,31 @@ def noisy_functional_terms(
 
 
 def _noisy_q(means: np.ndarray, u: np.ndarray, a: float, block: int, delta: float, n: int) -> float:
-    """Q_T from the block means; spot variances use nonoverlapping block returns."""
-    spacing = int(n**c.Q_NOISY_BLOCK_EXPONENT)
-    number = max(2, spacing // block - 1)
-    count = (len(u) - number * block) // spacing
-    if count < 1:
+    """Q_T from the block means (Section 4.3).
+
+    Spot variances average nonoverlapping block returns over a window shorter than
+    their spacing, and the sum is averaged over all start points on the block grid.
+    Dividing by the spacing less a third of the window removes the smoothing bias
+    of the spot variance increments.
+    """
+    lag = int(n**c.Q_NOISY_BLOCK_EXPONENT) // block
+    number = max(2, int(n**c.Q_NOISY_WINDOW_EXPONENT) // block)
+    cumulative = np.concatenate([[0.0], np.cumsum(u[::block] ** 2 - a)])
+    spot = (cumulative[number:] - cumulative[:-number]) / number
+    if lag <= number or len(spot) <= lag:
         return 0.0
-    starts = np.arange(count + 1) * spacing
-    starts = starts[starts + (number - 1) * block < len(u)]
-    offsets = starts[:, None] + np.arange(number)[None, :] * block
-    spot = (u[offsets] ** 2 - a).mean(axis=1)
-    total = np.maximum(spot, 0.0) + a
+    positive = np.maximum(spot, 0.0)
+    total = positive + a
     # adjacent pre-averaged returns: price correlation 1/4, noise covariance -a/2
-    correlation = (np.maximum(spot, 0.0) / 4.0 - a / 2.0) / total
-    error = 2.0 * total**2 * (1.0 + 2.0 * correlation**2) / number
-    return _vol_of_vol(spot, means[starts], error, spacing * delta)
+    correlation = (positive / 4.0 - a / 2.0) / total
+    spread = 2.0 * (1.0 + 2.0 * correlation**2)
+    # unbiased for the variance of spot: E[total^2] exceeds the squared mean by spread/number
+    error = spread * total**2 / (number + spread)
+    price = means[::block][: len(spot)]
+    level = spot[:-lag] + (price[lag:] - price[:-lag]) ** 2 / (lag * block * delta)
+    increments = (spot[lag:] - spot[:-lag]) ** 2 - error[:-lag] - error[lag:]
+    effective = (lag - number / 3.0) * block * delta
+    return 0.5 * n * delta * float(np.mean(level * increments)) / effective
 
 
 def noise_free_functionals(y: np.ndarray, delta: float) -> Functionals:
