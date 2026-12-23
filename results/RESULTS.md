@@ -107,7 +107,7 @@ lower sample MSE in 65 of 72 settings; the paper reports 66 (**N** for the exact
 exceptions are the MA(2) noise with theta1 = -0.7, as in the paper, and one is MA(2) with
 theta1 = 0.7 at D = 22 and 1e-4 (relative efficiency 0.94 in both). The seventh is AR(1) noise at
 D = 22 and 1e-4, with a relative efficiency of 0.87 (Monte Carlo standard error 0.09) against 1.00
-in the paper. Of the 72 relative efficiencies 54 are reproduced, 18 partially and none differs
+in the paper; the cause of this additional exception was not identified. Of the 72 relative efficiencies 54 are reproduced, 18 partially and none differs
 materially; the median absolute relative difference is 5.1% (maximum 23.7%, MA(2) with
 theta1 = -0.7 at D = 22 and 1e-4: 0.68 against 0.55). Averaged over settings the relative efficiency
 falls with the horizon (1.57, 1.39, 1.35 and 1.25 for D = 1, 5, 10 and 22; paper 1.61, 1.39, 1.34
