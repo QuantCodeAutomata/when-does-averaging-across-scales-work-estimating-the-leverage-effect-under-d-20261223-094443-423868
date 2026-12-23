@@ -40,25 +40,26 @@ noise-free prices and six noise specifications with standard deviation 0.001. Fi
 | noise-free | LE | 0.025 / 0.002 | 1.012 / 1.001 | -0.664 / -0.656 | 0.038 / 0.013 | 0.699 / 0.675 | R R R R R |
 | noise-free | SALE | 0.022 / -0.007 | 0.987 / 0.982 | -0.639 / -0.664 | 0.040 / 0.010 | 0.691 / 0.665 | R R R R R |
 | noise-free | MSLE | 0.029 / -0.003 | 1.004 / 1.004 | -0.659 / -0.666 | 0.031 / 0.010 | 0.699 / 0.660 | R R R R R |
-| normal | SALE | 0.008 / 0.020 | 0.985 / 0.986 | -0.646 / -0.620 | 0.000 / 0.038 | 0.667 / 0.681 | R R R R R |
-| normal | MSLE | 0.010 / 0.025 | 1.032 / 0.964 | -0.665 / -0.602 | 0.010 / 0.024 | 0.674 / 0.678 | R R P R R |
+| normal | SALE | 0.008 / 0.020 | 0.985 / 0.986 | -0.645 / -0.620 | 0.000 / 0.038 | 0.667 / 0.681 | R R R R R |
+| normal | MSLE | 0.010 / 0.025 | 1.027 / 0.964 | -0.664 / -0.602 | 0.010 / 0.024 | 0.670 / 0.678 | R R P R R |
 | uniform | SALE | 0.012 / -0.012 | 0.979 / 1.003 | -0.650 / -0.693 | 0.019 / -0.010 | 0.679 / 0.658 | R R R R R |
-| uniform | MSLE | 0.032 / 0.037 | 1.015 / 0.947 | -0.635 / -0.585 | 0.024 / 0.052 | 0.706 / 0.661 | R R R R R |
+| uniform | MSLE | 0.032 / 0.037 | 1.010 / 0.947 | -0.632 / -0.585 | 0.024 / 0.052 | 0.702 / 0.661 | R R R R R |
 | skew-normal | SALE | 0.020 / 0.002 | 1.003 / 1.001 | -0.638 / -0.661 | 0.023 / 0.001 | 0.686 / 0.672 | R R R R R |
-| skew-normal | MSLE | 0.045 / 0.028 | 1.004 / 0.959 | -0.621 / -0.596 | 0.066 / 0.036 | 0.703 / 0.662 | R R R R R |
+| skew-normal | MSLE | 0.045 / 0.028 | 0.999 / 0.959 | -0.621 / -0.596 | 0.066 / 0.036 | 0.702 / 0.662 | R R R R R |
 | MA(2), theta1=0.7 | SALE | -0.008 / 0.002 | 0.997 / 0.988 | -0.671 / -0.647 | -0.012 / -0.001 | 0.665 / 0.645 | R R R R R |
-| MA(2), theta1=0.7 | MSLE | 0.019 / 0.021 | 0.989 / 0.984 | -0.628 / -0.616 | 0.018 / -0.013 | 0.674 / 0.689 | R R R R R |
+| MA(2), theta1=0.7 | MSLE | 0.019 / 0.021 | 0.987 / 0.984 | -0.627 / -0.616 | 0.018 / -0.013 | 0.672 / 0.689 | R R R R R |
 | MA(2), theta1=-0.7 | SALE | 0.013 / -0.012 | 0.987 / 0.975 | -0.657 / -0.676 | 0.009 / -0.001 | 0.698 / 0.642 | R R R R R |
-| MA(2), theta1=-0.7 | MSLE | 0.030 / 0.019 | 0.982 / 0.977 | -0.628 / -0.619 | 0.039 / 0.020 | 0.680 / 0.651 | R R R R R |
+| MA(2), theta1=-0.7 | MSLE | 0.030 / 0.019 | 0.979 / 0.977 | -0.627 / -0.619 | 0.039 / 0.020 | 0.674 / 0.651 | R R R R R |
 | AR(1) | SALE | 0.010 / 0.007 | 0.993 / 1.038 | -0.656 / -0.693 | 0.007 / -0.019 | 0.679 / 0.697 | R P R R R |
-| AR(1) | MSLE | 0.035 / -0.013 | 1.043 / 1.042 | -0.661 / -0.704 | 0.024 / 0.013 | 0.733 / 0.669 | R R R R R |
+| AR(1) | MSLE | 0.035 / -0.013 | 1.042 / 1.042 | -0.660 / -0.704 | 0.024 / 0.013 | 0.733 / 0.669 | R R R R R |
 
 Findings. The standardized errors are close to N(0,1) in all settings. Under independent and MA(2)
-noise the standard deviations lie between 0.976 and 1.032, and replacing the true inputs by
+noise the standard deviations lie between 0.976 and 1.027, and replacing the true inputs by
 estimates changes each of them by less than 0.03, as the paper states (**R**). Of the 150 statistics,
 148 are reproduced and 2 partially: the lower quartile of the feasible MSLE under normal noise, and
 the feasible standard deviation of SALE under AR(1) noise, which is 0.993 here and 1.038 (slightly
-above one) in the paper.
+above one) in the paper. The statement that the feasible standard deviations under AR(1) noise are
+slightly above one therefore holds for MSLE (1.042, **R**) but not for SALE (**N**).
 
 ## Monte Carlo Experiment 2: Finite-sample MSE comparison of MSLE versus all-observation LE and pre-averaging PALE
 
